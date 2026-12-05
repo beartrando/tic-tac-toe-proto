@@ -12,6 +12,7 @@ service Auth {
   rpc RefreshTokens (RefreshTokensRequest) returns (SessionResponse);
   rpc AnonymousSignIn (AnonymousSignInRequest) returns (SessionResponse);
   rpc Get (UserIdRequest) returns (UserResponse);
+  rpc UpdateEmail (UpdateEmailRequest) returns (UserResponse);
 }
 
 message UserObject {
@@ -26,6 +27,10 @@ message UserObject {
 
 message UserIdRequest {
   string user_id = 1;
+}
+
+message UpdateEmailRequest {
+  string email = 1;
 }
 
 message SessionObject {

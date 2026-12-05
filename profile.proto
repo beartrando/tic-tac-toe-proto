@@ -11,10 +11,16 @@ service Profile {
   rpc GetByUser (auth.UserIdRequest) returns (ProfileResponse);
   rpc Get (ProfileIdRequest) returns (ProfileResponse);
   rpc GetOrCreate (common.empty.Empty) returns (ProfileResponse);
+  rpc Update (UpdateProfileRequest) returns (ProfileResponse);
 }
 
 message ProfileIdRequest {
   string profile_id = 1;
+}
+
+message UpdateProfileRequest {
+  string nickname = 1;
+  string avatar = 2;
 }
 
 message ProfileResponse {
@@ -33,4 +39,5 @@ message ProfileObject {
   int64                     experience = 6;
   google.protobuf.Timestamp created_at = 7;
   google.protobuf.Timestamp updated_at = 8;
+  string                    avatar = 9;
 }
