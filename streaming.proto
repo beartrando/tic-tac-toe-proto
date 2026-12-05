@@ -6,6 +6,7 @@ import "common/empty.proto";
 import "common/error.proto";
 import "common/ping.proto";
 import "battle.proto";
+import "google/protobuf/timestamp.proto";
 
 message BattleRequest {
   oneof input {
@@ -47,4 +48,38 @@ message BattleJoinBot {
 message BattleMove {
   string battle_id = 1;
   int32  cell_idx = 2;
+}
+
+message ChatRequest {
+  oneof input {
+    ChatJoin         join = 1;
+    ChatSend         send = 2;
+    common.ping.Ping ping = 3;
+  }
+  string traceparent = 8;
+}
+
+message ChatResponse {
+  oneof output {
+    ChatMessage              message = 1;
+    common.empty.Empty       ping = 2;
+    common.error.ErrorObject error = 3;
+  }
+  string traceparent = 5;
+}
+
+message ChatJoin {
+  string battle_id = 1;
+}
+
+message ChatSend {
+  string battle_id = 1;
+  string text = 2;
+}
+
+message ChatMessage {
+  string                    battle_id = 1;
+  string                    author_profile_id = 2;
+  string                    text = 3;
+  google.protobuf.Timestamp sent_at = 4;
 }
