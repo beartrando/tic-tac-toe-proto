@@ -44,6 +44,9 @@ message RefreshTokensRequest {
 
 message AnonymousSignInRequest {
   string device_id = 1;
+  // Прежний ID того же устройства из старых клиентов (Android Build.ID). Необязательное:
+  // если device_id неизвестен, а legacy_device_id известен — вход в аккаунт старого устройства.
+  string legacy_device_id = 2;
 }
 
 message SessionResponse {
